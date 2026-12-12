@@ -1,0 +1,1491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Explorer - Tourism Website</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#f5f7f5;
+ color:#222;
+}
+
+header{
+ background:#102b25;
+ color:white;
+ padding:18px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:#f6bd60;
+}
+
+nav{
+ display:flex;
+ gap:20px;
+ flex-wrap:wrap;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+nav a:hover{color:#f6bd60}
+
+.hero{
+ min-height:400px;
+ background:
+ linear-gradient(#0008,#0008),
+ url("https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1800");
+ background-position:center;
+ background-size:cover;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:white;
+ padding:30px;
+}
+
+.hero h1{
+ font-size:clamp(32px,5vw,58px);
+ margin-bottom:15px;
+}
+
+.hero p{
+ font-size:18px;
+ line-height:1.7;
+}
+
+.main-btn{
+ background:#f6bd60;
+ color:#222;
+ border:0;
+ padding:13px 25px;
+ border-radius:6px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:20px;
+}
+
+.section-title{
+ text-align:center;
+ padding:35px 15px 15px;
+}
+
+.section-title h2{
+ color:#173c31;
+ font-size:30px;
+}
+
+.section-title p{
+ color:#777;
+ margin-top:10px;
+}
+
+.controls{
+ display:flex;
+ gap:12px;
+ padding:20px 5%;
+ flex-wrap:wrap;
+}
+
+.controls input,.controls select{
+ flex:1;
+ min-width:180px;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:6px;
+ font-size:15px;
+ background:white;
+}
+
+.region-heading{
+ margin:30px 5% 15px;
+ padding:10px 15px;
+ border-left:5px solid #e99b28;
+ color:#173c31;
+ font-size:25px;
+}
+
+.places{
+ padding:0 5% 25px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:24px;
+}
+
+.card{
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+ box-shadow:0 4px 18px #00000013;
+ transition:transform .2s;
+ min-width:0;
+}
+
+.card:hover{
+ transform:translateY(-4px);
+}
+
+.photo-window{
+ width:100%;
+ height:210px;
+ overflow:hidden;
+ position:relative;
+ background:#ddd;
+}
+
+.photo-track{
+ height:100%;
+ display:flex;
+ width:max-content;
+ animation:slide 35s linear infinite;
+}
+
+.photo-window:hover .photo-track{
+ animation-play-state:paused;
+}
+
+.photo-track img{
+ width:240px;
+ height:210px;
+ object-fit:cover;
+ flex-shrink:0;
+}
+
+@keyframes slide{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+
+.photo-status{
+ position:absolute;
+ bottom:8px;
+ left:10px;
+ background:#000b;
+ color:white;
+ padding:6px 9px;
+ border-radius:4px;
+ font-size:11px;
+ cursor:pointer;
+}
+
+.card h3{
+ padding:16px 17px 7px;
+ color:#173c31;
+ font-size:21px;
+}
+
+.region-label{
+ padding:0 17px;
+ color:#d18b21;
+ font-size:13px;
+ font-weight:bold;
+}
+
+.description{
+ padding:12px 17px;
+ color:#555;
+ line-height:1.6;
+ font-size:14px;
+}
+
+.card-actions{
+ padding:0 17px 18px;
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+}
+
+.card-actions button{
+ border:0;
+ padding:10px 15px;
+ border-radius:5px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.view-btn{
+ background:#173c31;
+ color:white;
+}
+
+.remove-btn{
+ background:#ffe0e0;
+ color:#a00000;
+}
+
+.about{
+ background:#eaf1ed;
+ padding:40px 7%;
+ line-height:1.8;
+}
+
+.about h2{
+ color:#173c31;
+ margin-bottom:15px;
+}
+
+.about p{
+ margin-bottom:15px;
+ color:#444;
+}
+
+footer{
+ background:#102b25;
+ color:white;
+ text-align:center;
+ padding:25px;
+ line-height:1.8;
+}
+
+/* MODALS */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000b;
+ z-index:100;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
+.modal-box{
+ background:white;
+ padding:25px;
+ border-radius:12px;
+ width:100%;
+ max-width:680px;
+ max-height:90vh;
+ overflow-y:auto;
+}
+
+.modal-box h2{
+ color:#173c31;
+ margin-bottom:18px;
+}
+
+.modal-box input,
+.modal-box textarea,
+.modal-box select{
+ width:100%;
+ padding:12px;
+ margin:8px 0 14px;
+ border:1px solid #ccc;
+ border-radius:5px;
+ font-size:15px;
+}
+
+.modal-box textarea{
+ min-height:90px;
+ resize:vertical;
+}
+
+.modal-buttons{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:15px;
+}
+
+.modal-buttons button{
+ padding:11px 18px;
+ border:0;
+ border-radius:5px;
+ cursor:pointer;
+}
+
+.primary{
+ background:#173c31;
+ color:white;
+}
+
+.cancel{
+ background:#ddd;
+ color:#222;
+}
+
+.admin-note{
+ color:#777;
+ font-size:12px;
+ margin-top:12px;
+}
+
+.detail-gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:8px;
+ margin:15px 0;
+}
+
+.detail-gallery img{
+ width:100%;
+ height:130px;
+ object-fit:cover;
+ border-radius:6px;
+}
+
+.detail-content{
+ color:#444;
+ line-height:1.7;
+}
+
+.detail-content h3{
+ color:#173c31;
+ margin:15px 0 5px;
+}
+
+.detail-content p{
+ margin-bottom:10px;
+}
+
+.loading{
+ text-align:center;
+ padding:20px;
+ color:#777;
+}
+
+@media(max-width:600px){
+ header{
+  justify-content:center;
+  text-align:center;
+ }
+ nav{justify-content:center}
+ .hero{min-height:300px}
+ .photo-window{height:180px}
+ .photo-track img{
+  width:195px;
+  height:180px;
+ }
+ .places{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">INDIA EXPLORER 🇮🇳</div>
+
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#destinations">Destinations</a>
+  <a href="#culture">Culture</a>
+  <a href="#" id="adminLink">Admin Login</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div>
+  <h1>Discover Incredible India</h1>
+  <p>
+   Explore beautiful destinations, ancient temples, hills,
+   rivers, traditions and unforgettable journeys.
+  </p>
+  <button class="main-btn" onclick="goToPlaces()">
+   Explore Destinations
+  </button>
+ </div>
+</section>
+
+<section class="section-title" id="destinations">
+ <h2>Explore Tourist Destinations</h2>
+ <p>Discover the beauty, history, culture and traditions of India.</p>
+</section>
+
+<div class="controls">
+ <input
+  type="text"
+  id="searchInput"
+  placeholder="Search a tourist place..."
+ >
+
+ <select id="regionFilter">
+  <option value="All">All Regions</option>
+  <option value="Karnataka">Karnataka</option>
+  <option value="Tamil Nadu">Tamil Nadu</option>
+  <option value="Kerala">Kerala</option>
+  <option value="Andhra Pradesh">Andhra Pradesh</option>
+  <option value="Rayalaseema">Rayalaseema</option>
+  <option value="North India">North India</option>
+ </select>
+</div>
+
+<main id="placeContainer"></main>
+
+<section class="about" id="culture">
+ <h2>Culture and Traditions of India</h2>
+
+ <p>
+ India is a country with diverse languages, traditions, festivals,
+ architecture, music, dance and food. Every region has its own
+ cultural identity and unique history.
+ </p>
+
+ <p>
+ <b>Karnataka:</b> Karnataka is famous for Mysuru Dasara,
+ traditional silk sarees, sandalwood crafts, classical music,
+ Yakshagana and historic temple architecture. Mysuru and Nanjangud
+ are important cultural destinations.
+ </p>
+
+ <p>
+ <b>Tamil Nadu:</b> Tamil Nadu is known for Dravidian temple
+ architecture, Bharatanatyam, Carnatic music, Pongal celebrations,
+ traditional bronze sculptures and silk weaving.
+ </p>
+
+ <p>
+ <b>Kerala:</b> Kerala is famous for Onam, Kathakali, Theyyam,
+ traditional boat races, Ayurveda, backwaters and distinctive
+ Malabar cuisine.
+ </p>
+
+ <p>
+ <b>Andhra Pradesh:</b> Andhra Pradesh has a rich heritage of
+ Kuchipudi dance, Kalamkari art, temple festivals, Telugu literature
+ and traditional spicy cuisine.
+ </p>
+
+ <p>
+ <b>Rayalaseema:</b> Rayalaseema is known for ancient temples,
+ historic forts, village traditions, folk arts and spicy food.
+ Lepakshi, Tirumala, Srisailam, Ahobilam and Gandikota are
+ important destinations.
+ </p>
+
+ <p>
+ <b>North India:</b> North India offers Mughal architecture,
+ Himalayan landscapes, spiritual traditions, folk music,
+ handicrafts and colourful festivals such as Holi and Diwali.
+ </p>
+</section>
+
+<footer>
+ <p>© 2026 INDIA EXPLORER</p>
+ <p>Explore • Experience • Enjoy</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+ <div class="modal-box">
+  <h2>Admin Login</h2>
+
+  <label>Username</label>
+  <input id="adminUser" placeholder="Enter username">
+
+  <label>Password</label>
+  <input id="adminPass" type="password" placeholder="Enter password">
+
+  <div class="modal-buttons">
+   <button class="primary" id="loginButton">Login</button>
+   <button class="cancel" data-close="loginModal">Cancel</button>
+  </div>
+
+  <p class="admin-note">
+   Demo username: admin | Password: admin123
+  </p>
+ </div>
+</div>
+
+<!-- ADD PLACE MODAL -->
+
+<div class="modal" id="addModal">
+ <div class="modal-box">
+  <h2>Add New Tourist Destination</h2>
+
+  <label>Place Name</label>
+  <input id="newName" placeholder="Example: Hampi">
+
+  <label>Region</label>
+  <select id="newRegion">
+   <option>Karnataka</option>
+   <option>Tamil Nadu</option>
+   <option>Kerala</option>
+   <option>Andhra Pradesh</option>
+   <option>Rayalaseema</option>
+   <option>North India</option>
+  </select>
+
+  <label>Photo Search Keywords</label>
+  <input id="newSearch" placeholder="Example: Hampi temples Karnataka">
+
+  <label>About the Place</label>
+  <textarea id="newDescription" placeholder="Write about this destination"></textarea>
+
+  <label>Culture and Traditions</label>
+  <textarea id="newCulture" placeholder="Write about culture and traditions"></textarea>
+
+  <label>Local Food</label>
+  <input id="newFood" placeholder="Local food">
+
+  <label>Best Time to Visit</label>
+  <input id="newBest" placeholder="Example: October to March">
+
+  <label>Nearby Attractions</label>
+  <input id="newNearby" placeholder="Nearby tourist places">
+
+  <div class="modal-buttons">
+   <button class="primary" id="addButton">Add Destination</button>
+   <button class="cancel" data-close="addModal">Cancel</button>
+  </div>
+ </div>
+</div>
+
+<!-- PLACE DETAILS MODAL -->
+
+<div class="modal" id="detailModal">
+ <div class="modal-box" id="detailBox"></div>
+</div>
+
+<script>
+
+/* ================================
+   DESTINATION DATA
+================================ */
+
+const defaultPlaces = [
+
+{
+id:1,
+name:"Mysuru Palace",
+region:"Karnataka",
+search:"Mysore Palace Karnataka",
+description:"Mysuru is famous for its royal heritage, grand palace, beautiful gardens and traditional markets. The city was historically ruled by the Wadiyar dynasty.",
+culture:"Mysuru is known for Mysuru Dasara, classical music, traditional paintings, sandalwood crafts and the famous Mysore silk saree. Dasara celebrations showcase the royal history of the city.",
+food:"Mysore Pak, Mysore Masala Dosa and traditional Karnataka meals.",
+best:"October to March",
+nearby:"Chamundi Hills, Brindavan Gardens and St. Philomena's Church."
+},
+
+{
+id:2,
+name:"Nanjangud",
+region:"Karnataka",
+search:"Nanjangud Srikanteshwara Temple",
+description:"Nanjangud is a historic temple town on the banks of the Kapila River. It is popularly known as Dakshina Kashi.",
+culture:"The Srikanteshwara Temple is the heart of the town. Religious fairs, temple rituals, traditional music and the famous Nanjangud Rasabale banana are part of local identity.",
+food:"Nanjangud Rasabale, Karnataka meals and traditional snacks.",
+best:"October to March",
+nearby:"Srikanteshwara Temple, Kapila River and Suttur."
+},
+
+{
+id:3,
+name:"Ooty",
+region:"Tamil Nadu",
+search:"Ooty Nilgiri Hills tea gardens",
+description:"Ooty is a hill station in the Nilgiri Mountains, known for tea gardens, cool weather, mountain views and the scenic toy train.",
+culture:"The Nilgiri region is home to communities such as the Toda people, with distinctive traditional homes, embroidery and cultural practices.",
+food:"Homemade chocolates, Ooty tea and fresh bakery products.",
+best:"October to June",
+nearby:"Coonoor, Doddabetta Peak and Pykara Lake."
+},
+
+{
+id:4,
+name:"Wayanad",
+region:"Kerala",
+search:"Wayanad Kerala hills waterfalls",
+description:"Wayanad is known for forests, waterfalls, wildlife, green valleys and beautiful mountain scenery.",
+culture:"Wayanad has a rich tribal heritage. Traditional crafts, folk performances, agricultural practices and local festivals are important to the region.",
+food:"Kerala meals, bamboo rice dishes and Malabar cuisine.",
+best:"October to May",
+nearby:"Edakkal Caves, Banasura Sagar Dam and Soochipara Falls."
+},
+
+{
+id:5,
+name:"Coimbatore",
+region:"Tamil Nadu",
+search:"Coimbatore Tamil Nadu Marudhamalai",
+description:"Coimbatore is an important city near the Western Ghats, known for industry, temples and natural attractions.",
+culture:"The region celebrates Tamil festivals such as Pongal and Tamil New Year. Traditional textile production, music and temple traditions are part of its identity.",
+food:"Kongunadu cuisine, Arisi Paruppu Sadam and South Indian meals.",
+best:"November to February",
+nearby:"Marudhamalai Temple, Isha Yoga Centre and Siruvani."
+},
+
+{
+id:6,
+name:"Munnar",
+region:"Kerala",
+search:"Munnar Kerala tea plantations",
+description:"Munnar is a beautiful hill destination with tea plantations, misty mountains and winding roads.",
+culture:"The hill region reflects Kerala's plantation heritage, local farming traditions and the culture of communities living in the Western Ghats.",
+food:"Appam, Kerala stew, puttu and kadala curry.",
+best:"September to March",
+nearby:"Eravikulam National Park, Mattupetty Dam and Top Station."
+},
+
+{
+id:7,
+name:"Alleppey",
+region:"Kerala",
+search:"Alleppey Alappuzha Kerala backwaters houseboat",
+description:"Alleppey, also called Alappuzha, is famous for backwaters, canals, houseboats and green paddy fields.",
+culture:"Boat races, coir-making traditions, fishing communities and Onam celebrations are important to the region.",
+food:"Karimeen pollichathu, appam and Kerala seafood.",
+best:"November to February",
+nearby:"Kumarakom, Marari Beach and Vembanad Lake."
+},
+
+{
+id:8,
+name:"Kochi",
+region:"Kerala",
+search:"Fort Kochi Kerala Chinese fishing nets",
+description:"Kochi is a historic port city known for its coastline, colonial buildings, markets and multicultural heritage.",
+culture:"Arab, European, Jewish and local influences have shaped Kochi's history. Its art, music and traditional festivals are important cultural experiences.",
+food:"Kerala seafood, appam, puttu and Malabar biryani.",
+best:"October to March",
+nearby:"Fort Kochi, Mattancherry Palace and Cherai Beach."
+},
+
+{
+id:9,
+name:"Araku Valley",
+region:"Andhra Pradesh",
+search:"Araku Valley Andhra Pradesh coffee hills",
+description:"Araku Valley is a scenic hill destination known for coffee plantations, valleys, waterfalls and tribal heritage.",
+culture:"The region has rich tribal traditions, folk dances, handicrafts and agricultural practices. Tribal communities preserve distinctive local art and customs.",
+food:"Bamboo chicken, Araku coffee and local tribal cuisine.",
+best:"October to March",
+nearby:"Borra Caves, Katiki Waterfalls and Chaparai."
+},
+
+{
+id:10,
+name:"Rajahmundry",
+region:"Andhra Pradesh",
+search:"Rajahmundry Godavari River Andhra Pradesh",
+description:"Rajahmundry, on the banks of the Godavari River, is an important cultural and historical city of Andhra Pradesh.",
+culture:"The city is associated with Telugu literature, classical music, traditional arts and Godavari Pushkaralu. The river plays a major role in local life.",
+food:"Andhra meals, pootharekulu, pappu and pulusu.",
+best:"October to February",
+nearby:"Dowleswaram Barrage, Papi Hills and Godavari ghats."
+},
+
+{
+id:11,
+name:"Lepakshi",
+region:"Rayalaseema",
+search:"Lepakshi Veerabhadra Temple Andhra Pradesh",
+description:"Lepakshi is a heritage village famous for its Vijayanagara-era Veerabhadra Temple, sculptures and remarkable architecture.",
+culture:"The temple is known for intricate stone carvings, mural paintings, traditional architecture and links to the Vijayanagara period.",
+food:"Andhra meals, ragi sangati and traditional Rayalaseema dishes.",
+best:"October to February",
+nearby:"Nandi statue, Veerabhadra Temple and Hindupur."
+},
+
+{
+id:12,
+name:"Tirumala",
+region:"Rayalaseema",
+search:"Tirumala Tirupati Balaji Temple",
+description:"Tirumala is one of India's most important pilgrimage destinations, situated in the Seshachalam Hills.",
+culture:"The Sri Venkateswara Temple is central to Vaishnavite traditions. Daily rituals, devotional music, festivals and the famous Tirumala Brahmotsavam attract pilgrims from across India.",
+food:"Tirupati laddu and traditional temple prasadam.",
+best:"Throughout the year; check temple crowd conditions.",
+nearby:"Tirupati, Sri Padmavathi Temple and Chandragiri Fort."
+},
+
+{
+id:13,
+name:"Srisailam",
+region:"Rayalaseema",
+search:"Srisailam Mallikarjuna Temple dam",
+description:"Srisailam is a spiritual and natural destination located in the Nallamala forest region beside the Krishna River.",
+culture:"The Mallikarjuna Swamy Temple is one of the twelve Jyotirlingas. The area has strong Shaivite traditions, religious festivals and forest-linked local heritage.",
+food:"Andhra meals and local vegetarian dishes.",
+best:"October to February",
+nearby:"Srisailam Dam, Pathala Ganga and Akkamahadevi Caves."
+},
+
+{
+id:14,
+name:"Gandikota",
+region:"Rayalaseema",
+search:"Gandikota Pennar River Gorge fort",
+description:"Gandikota is known as the Grand Canyon of India for its dramatic gorge formed by the Pennar River.",
+culture:"The historic fort reflects the region's medieval military and architectural heritage. Temples, mosques and old structures show the area's layered history.",
+food:"Rayalaseema meals, ragi sangati and spicy curries.",
+best:"October to February",
+nearby:"Gandikota Fort, Pennar Gorge and Belum Caves."
+},
+
+{
+id:15,
+name:"Belum Caves",
+region:"Rayalaseema",
+search:"Belum Caves Andhra Pradesh underground caves",
+description:"Belum Caves are among India's longest known cave systems open to visitors, featuring underground passages and formations.",
+culture:"The caves are a geological heritage site. Their historic use by people and monks adds archaeological and cultural interest.",
+food:"Rayalaseema local cuisine in nearby towns.",
+best:"October to February",
+nearby:"Gandikota, Yaganti and Tadipatri."
+},
+
+{
+id:16,
+name:"Ahobilam",
+region:"Rayalaseema",
+search:"Ahobilam Narasimha Temple Nallamala",
+description:"Ahobilam is a sacred destination in the Nallamala Hills, associated with Lord Narasimha.",
+culture:"The Nava Narasimha temples and traditional pilgrimage routes are central to the area's spiritual heritage. The forests and hills create a distinctive religious landscape.",
+food:"Traditional Andhra vegetarian food.",
+best:"October to February",
+nearby:"Upper Ahobilam, Lower Ahobilam and Nallamala Hills."
+},
+
+{
+id:17,
+name:"Mahanandi",
+region:"Rayalaseema",
+search:"Mahanandi Temple Nandyal Andhra Pradesh",
+description:"Mahanandi is a famous temple destination surrounded by green hills and natural water sources.",
+culture:"The Mahanandiswara Temple is known for its ancient architecture and sacred water tanks. Temple festivals and rituals form an important part of local life.",
+food:"Andhra vegetarian meals and traditional prasadam.",
+best:"October to February",
+nearby:"Nallamala Hills, Ahobilam and Nandyal."
+},
+
+{
+id:18,
+name:"Yaganti",
+region:"Rayalaseema",
+search:"Yaganti Uma Maheswara Temple Nandi",
+description:"Yaganti is a historic temple destination known for its cave formations and the famous growing Nandi legend.",
+culture:"The Uma Maheswara Temple has a long religious and architectural history. Local stories, temple worship and festivals are part of the area's heritage.",
+food:"Andhra traditional meals.",
+best:"October to February",
+nearby:"Banaganapalle, Belum Caves and Mahanandi."
+},
+
+{
+id:19,
+name:"Kanipakam",
+region:"Rayalaseema",
+search:"Kanipakam Vinayaka Temple Chittoor",
+description:"Kanipakam is a popular pilgrimage destination known for the Sri Varasiddhi Vinayaka Temple.",
+culture:"The temple is famous for its annual Brahmotsavam and devotional traditions. Pilgrims visit throughout the year to seek blessings.",
+food:"Temple prasadam and Andhra meals.",
+best:"Throughout the year.",
+nearby:"Chittoor, Tirupati and Srikalahasti."
+},
+
+{
+id:20,
+name:"Srikalahasti",
+region:"Rayalaseema",
+search:"Srikalahasti Shiva Temple Andhra Pradesh",
+description:"Srikalahasti is an ancient temple town known for the Sri Kalahasteeswara Temple.",
+culture:"The temple is associated with Vayu Lingam and the Pancha Bhoota temples. The region is also known for Kalamkari textile art.",
+food:"Andhra meals and traditional vegetarian dishes.",
+best:"October to March",
+nearby:"Tirupati, Kanipakam and Talakona."
+},
+
+{
+id:21,
+name:"Horsley Hills",
+region:"Rayalaseema",
+search:"Horsley Hills Andhra Pradesh mountain",
+description:"Horsley Hills is a hill station with cool weather, forests and scenic viewpoints.",
+culture:"The surrounding villages preserve Rayalaseema rural traditions, local farming practices and regional food culture.",
+food:"Andhra meals and local snacks.",
+best:"September to February",
+nearby:"Kaundinya Wildlife Sanctuary and Madanapalle."
+},
+
+{
+id:22,
+name:"Talakona Waterfalls",
+region:"Rayalaseema",
+search:"Talakona Waterfalls Andhra Pradesh forest",
+description:"Talakona is a beautiful waterfall located in a forested landscape near Tirupati.",
+culture:"The forest area has natural and spiritual significance. Nearby temple traditions and local village customs are part of the experience.",
+food:"Local Andhra food in nearby towns.",
+best:"September to January",
+nearby:"Tirupati, Srikalahasti and Sri Venkateswara National Park."
+},
+
+{
+id:23,
+name:"Penukonda Fort",
+region:"Rayalaseema",
+search:"Penukonda Fort Andhra Pradesh",
+description:"Penukonda is a historic fort town associated with the Vijayanagara Empire.",
+culture:"The town preserves fort architecture, temples and historical memories of the Vijayanagara period. It is an important heritage destination in the region.",
+food:"Rayalaseema meals and ragi-based dishes.",
+best:"October to February",
+nearby:"Lepakshi, Hindupur and Gooty Fort."
+},
+
+{
+id:24,
+name:"Gooty Fort",
+region:"Rayalaseema",
+search:"Gooty Fort Andhra Pradesh hill fort",
+description:"Gooty Fort is a historic hill fort with panoramic views and old fortification structures.",
+culture:"The fort reflects the region's history under several ruling powers and its strategic importance in the Deccan.",
+food:"Rayalaseema spicy cuisine.",
+best:"October to February",
+nearby:"Anantapur, Penukonda and Tadipatri."
+},
+
+{
+id:25,
+name:"Taj Mahal",
+region:"North India",
+search:"Taj Mahal Agra India",
+description:"The Taj Mahal in Agra is a world-famous marble monument and UNESCO World Heritage Site.",
+culture:"It represents Mughal architecture and craftsmanship. Its intricate stone inlay, calligraphy and gardens reflect the artistic traditions of its period.",
+food:"Agra petha, Mughlai cuisine and North Indian dishes.",
+best:"October to March",
+nearby:"Agra Fort, Fatehpur Sikri and Mehtab Bagh."
+},
+
+{
+id:26,
+name:"Jaipur",
+region:"North India",
+search:"Jaipur Hawa Mahal Amber Fort Rajasthan",
+description:"Jaipur, the Pink City, is known for forts, palaces, colourful markets and traditional crafts.",
+culture:"Rajasthani folk music, Ghoomar dance, block printing, jewellery and festivals form an important part of Jaipur's identity.",
+food:"Dal baati churma, ghewar and Rajasthani thali.",
+best:"October to March",
+nearby:"Amber Fort, Hawa Mahal and City Palace."
+},
+
+{
+id:27,
+name:"Varanasi",
+region:"North India",
+search:"Varanasi Ganga Ghats India",
+description:"Varanasi is one of the world's oldest continuously inhabited cities and a major spiritual centre on the Ganga.",
+culture:"The city is known for Ganga Aarti, classical music, Sanskrit learning, silk weaving and centuries-old religious traditions.",
+food:"Banarasi paan, kachori, chaat and local sweets.",
+best:"October to March",
+nearby:"Sarnath, Dashashwamedh Ghat and Assi Ghat."
+},
+
+{
+id:28,
+name:"Manali",
+region:"North India",
+search:"Manali Himachal Pradesh mountains",
+description:"Manali is a Himalayan destination known for snow-covered mountains, rivers, forests and adventure activities.",
+culture:"Himachali traditions include local handicrafts, wooden temple architecture, folk music and traditional festivals.",
+food:"Siddu, dham, thukpa and local Himachali food.",
+best:"March to June; December to February for snow.",
+nearby:"Solang Valley, Rohtang region and Old Manali."
+},
+
+{
+id:29,
+name:"Srinagar",
+region:"North India",
+search:"Srinagar Dal Lake Kashmir houseboats",
+description:"Srinagar is famous for Dal Lake, houseboats, gardens and Himalayan scenery.",
+culture:"Kashmiri crafts, papier-mache, carpet weaving, traditional music and Wazwan cuisine are important cultural features.",
+food:"Wazwan, kahwa, rogan josh and traditional Kashmiri dishes.",
+best:"March to October",
+nearby:"Dal Lake, Mughal Gardens and Gulmarg."
+}
+
+];
+
+
+/* ================================
+   STORAGE AND ADMIN
+================================ */
+
+let places = [];
+
+try{
+ const stored = localStorage.getItem("indiaExplorerPlaces");
+ places = stored ? JSON.parse(stored) : defaultPlaces;
+ if(!Array.isArray(places)) places = defaultPlaces.slice();
+}catch(error){
+ places = defaultPlaces.slice();
+}
+
+let isAdmin = false;
+let photoCache = {};
+
+function savePlaces(){
+ localStorage.setItem("indiaExplorerPlaces",JSON.stringify(places));
+}
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,function(c){
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[c];
+ });
+}
+
+function goToPlaces(){
+ document.getElementById("destinations").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+function openModal(id){
+ document.getElementById(id).style.display="flex";
+}
+
+function closeModal(id){
+ document.getElementById(id).style.display="none";
+}
+
+
+/* ================================
+   LOGIN
+================================ */
+
+document.getElementById("adminLink").addEventListener("click",function(e){
+ e.preventDefault();
+ openModal("loginModal");
+});
+
+document.getElementById("loginButton").addEventListener("click",function(){
+ const username = document.getElementById("adminUser").value;
+ const password = document.getElementById("adminPass").value;
+
+ if(username==="admin" && password==="admin123"){
+  isAdmin=true;
+  closeModal("loginModal");
+  renderPlaces();
+  alert("Admin login successful!");
+ }else{
+  alert("Incorrect username or password");
+ }
+});
+
+
+/* ================================
+   PHOTO SEARCH - WIKIMEDIA
+================================ */
+
+async function searchCommons(query){
+
+ const params = new URLSearchParams({
+  action:"query",
+  generator:"search",
+  gsrsearch:query + " filetype:bitmap",
+  gsrnamespace:"6",
+  gsrlimit:"20",
+  prop:"imageinfo",
+  iiprop:"url|extmetadata",
+  iiurlwidth:"640",
+  iiextmetadatafilter:"LicenseShortName",
+  format:"json",
+  formatversion:"2",
+  origin:"*"
+ });
+
+ const url = "https://commons.wikimedia.org/w/api.php?" + params;
+
+ const response = await fetch(url);
+
+ if(!response.ok){
+  throw new Error("Image server error");
+ }
+
+ const data = await response.json();
+
+ if(data.error){
+  throw new Error(data.error.info || "Photo search failed");
+ }
+
+ return (data.query?.pages || [])
+  .filter(page=>page.imageinfo && page.imageinfo.length)
+  .map(page=>({
+   url:page.imageinfo[0].thumburl || page.imageinfo[0].url,
+   source:page.imageinfo[0].descriptionurl,
+   title:page.title,
+   license:page.imageinfo[0].extmetadata?.LicenseShortName?.value || "Check source"
+  }))
+  .filter(photo=>photo.url);
+}
+
+
+/* ================================
+   LOAD PHOTOS
+================================ */
+
+let photoQueue = Promise.resolve();
+
+function loadPhotos(place){
+
+ photoQueue = photoQueue.then(async function(){
+
+  const track = document.getElementById("track-" + place.id);
+  const status = document.getElementById("status-" + place.id);
+
+  if(!track || !status) return;
+
+  if(photoCache[place.id]){
+   displayPhotos(place,photoCache[place.id]);
+   return;
+  }
+
+  status.textContent = "Loading photos...";
+
+  try{
+
+   let photos = await searchCommons(place.search);
+
+   if(photos.length < 5){
+    const extra = await searchCommons(place.name + " India");
+    photos = photos.concat(extra);
+   }
+
+   const unique = [];
+   const seen = new Set();
+
+   photos.forEach(photo=>{
+    if(photo.url && !seen.has(photo.url)){
+     seen.add(photo.url);
+     unique.push(photo);
+    }
+   });
+
+   photoCache[place.id] = unique.slice(0,15);
+
+   if(photoCache[place.id].length){
+    displayPhotos(place,photoCache[place.id]);
+   }else{
+    status.textContent = "No photos found - Retry";
+    status.onclick = ()=>retryPhotos(place);
+   }
+
+  }catch(error){
+   console.error("Photo error:",place.name,error);
+   status.textContent = "Photos unavailable - Retry";
+   status.onclick = ()=>retryPhotos(place);
+  }
+
+ });
+
+ return photoQueue;
+}
+
+function retryPhotos(place){
+ delete photoCache[place.id];
+
+ const status = document.getElementById("status-" + place.id);
+ if(status){
+  status.textContent="Retrying...";
+  status.onclick=null;
+ }
+
+ loadPhotos(place);
+}
+
+
+/* ================================
+   DISPLAY MOVING PHOTO GALLERY
+================================ */
+
+function displayPhotos(place,photos){
+
+ const track = document.getElementById("track-" + place.id);
+ const status = document.getElementById("status-" + place.id);
+
+ if(!track || !status) return;
+
+ if(!photos || photos.length===0){
+  status.textContent="No photos available";
+  return;
+ }
+
+ track.innerHTML="";
+
+ function createImage(photo,index){
+  const img=document.createElement("img");
+
+  img.src=photo.url;
+  img.alt=place.name + " photo " + (index+1);
+  img.loading="lazy";
+  img.referrerPolicy="no-referrer";
+  img.title=photo.title + " | " + photo.license;
+
+  img.onerror=function(){
+   this.style.display="none";
+  };
+
+  track.appendChild(img);
+ }
+
+ photos.forEach((photo,index)=>createImage(photo,index));
+ photos.forEach((photo,index)=>createImage(photo,index));
+
+ status.textContent=photos.length + " photos loaded";
+ status.onclick=null;
+
+ track.style.animationDuration=Math.max(25,photos.length*4)+"s";
+}
+
+
+/* ================================
+   DISPLAY DESTINATIONS
+================================ */
+
+function renderPlaces(){
+
+ const search=document.getElementById("searchInput").value.toLowerCase().trim();
+ const region=document.getElementById("regionFilter").value;
+
+ const filtered=places.filter(place=>{
+
+  const matchesSearch =
+   place.name.toLowerCase().includes(search) ||
+   place.description.toLowerCase().includes(search) ||
+   place.region.toLowerCase().includes(search);
+
+  const matchesRegion =
+   region==="All" || place.region===region;
+
+  return matchesSearch && matchesRegion;
+ });
+
+ const container=document.getElementById("placeContainer");
+ container.innerHTML="";
+
+ if(filtered.length===0){
+  container.innerHTML='<p class="loading">No destinations found.</p>';
+  return;
+ }
+
+ const regions=[...new Set(filtered.map(place=>place.region))];
+
+ regions.forEach(regionName=>{
+
+  const heading=document.createElement("h2");
+  heading.className="region-heading";
+  heading.textContent=regionName;
+
+  container.appendChild(heading);
+
+  const grid=document.createElement("div");
+  grid.className="places";
+
+  const regionPlaces=filtered.filter(place=>place.region===regionName);
+
+  regionPlaces.forEach(place=>{
+
+   const card=document.createElement("article");
+   card.className="card";
+
+   card.innerHTML=`
+    <div class="photo-window">
+     <div class="photo-track" id="track-${place.id}"></div>
+     <span class="photo-status" id="status-${place.id}">Loading photos...</span>
+    </div>
+
+    <h3>${escapeHTML(place.name)}</h3>
+
+    <div class="region-label">
+     ${escapeHTML(place.region)}
+    </div>
+
+    <p class="description">
+     ${escapeHTML(place.description)}
+    </p>
+
+    <div class="card-actions">
+     <button class="view-btn" data-open-place="${place.id}">
+      Explore Details
+     </button>
+
+     ${isAdmin?`
+      <button class="remove-btn" data-remove-place="${place.id}">
+       Remove
+      </button>
+     `:""}
+    </div>
+   `;
+
+   grid.appendChild(card);
+
+  });
+
+  container.appendChild(grid);
+
+  // Start loading photos after the cards have been added.
+  regionPlaces.forEach(place=>loadPhotos(place));
+
+ });
+
+ if(isAdmin){
+
+  const addArea=document.createElement("div");
+  addArea.style.textAlign="center";
+  addArea.style.padding="15px 15px 35px";
+
+  addArea.innerHTML=`
+   <button class="main-btn" id="openAddButton">
+    + Add New Destination
+   </button>
+  `;
+
+  container.appendChild(addArea);
+
+  document.getElementById("openAddButton").addEventListener("click",()=>{
+   openModal("addModal");
+  });
+ }
+
+}
+
+
+/* ================================
+   CARD CLICK EVENTS
+================================ */
+
+document.getElementById("placeContainer").addEventListener("click",function(e){
+
+ const viewButton=e.target.closest("[data-open-place]");
+
+ if(viewButton){
+  const id=Number(viewButton.dataset.openPlace);
+  showDetails(id);
+  return;
+ }
+
+ const removeButton=e.target.closest("[data-remove-place]");
+
+ if(removeButton){
+  const id=Number(removeButton.dataset.removePlace);
+  removePlace(id);
+ }
+
+});
+
+
+/* ================================
+   DESTINATION DETAILS
+================================ */
+
+function showDetails(id){
+
+ const place=places.find(p=>Number(p.id)===Number(id));
+
+ if(!place) return;
+
+ const photos=photoCache[place.id] || [];
+
+ let gallery="";
+
+ photos.forEach(photo=>{
+
+  gallery+=`
+   <a href="${escapeHTML(photo.source || photo.url)}"
+      target="_blank"
+      rel="noopener noreferrer">
+    <img
+     src="${escapeHTML(photo.url)}"
+     alt="${escapeHTML(place.name)}"
+     loading="lazy"
+    >
+   </a>
+  `;
+
+ });
+
+ if(!gallery){
+  gallery="<p>Photos are still loading. Please try again shortly.</p>";
+ }
+
+ document.getElementById("detailBox").innerHTML=`
+
+  <h2>${escapeHTML(place.name)}</h2>
+
+  <p><b>Region:</b> ${escapeHTML(place.region)}</p>
+
+  <div class="detail-gallery">
+   ${gallery}
+  </div>
+
+  <div class="detail-content">
+
+   <h3>About this place</h3>
+   <p>${escapeHTML(place.description)}</p>
+
+   <h3>Culture and Traditions</h3>
+   <p>${escapeHTML(place.culture || "Discover the local culture and traditions.")}</p>
+
+   <h3>Local Food</h3>
+   <p>${escapeHTML(place.food || "Explore local cuisine.")}</p>
+
+   <h3>Best Time to Visit</h3>
+   <p>${escapeHTML(place.best || "Check local weather before travelling.")}</p>
+
+   <h3>Nearby Attractions</h3>
+   <p>${escapeHTML(place.nearby || "Explore nearby attractions.")}</p>
+
+   <p style="font-size:12px;color:#777;margin-top:15px">
+    Photos are provided through Wikimedia Commons.
+    Open the individual photo to check its source and licence.
+   </p>
+
+  </div>
+
+  <div class="modal-buttons">
+   <button class="primary" id="closeDetailsButton">Close</button>
+  </div>
+ `;
+
+ openModal("detailModal");
+
+ document.getElementById("closeDetailsButton").addEventListener("click",()=>{
+  closeModal("detailModal");
+ });
+
+}
+
+
+/* ================================
+   ADD NEW DESTINATION
+================================ */
+
+document.getElementById("addButton").addEventListener("click",function(){
+
+ const name=document.getElementById("newName").value.trim();
+ const region=document.getElementById("newRegion").value;
+ const search=document.getElementById("newSearch").value.trim();
+ const description=document.getElementById("newDescription").value.trim();
+
+ if(!name || !search || !description){
+  alert("Please enter place name, photo keywords and description.");
+  return;
+ }
+
+ const newPlace={
+  id:Date.now(),
+  name:name,
+  region:region,
+  search:search,
+  description:description,
+  culture:document.getElementById("newCulture").value.trim(),
+  food:document.getElementById("newFood").value.trim(),
+  best:document.getElementById("newBest").value.trim(),
+  nearby:document.getElementById("newNearby").value.trim()
+ };
+
+ places.push(newPlace);
+
+ savePlaces();
+
+ closeModal("addModal");
+
+ [
+  "newName",
+  "newSearch",
+  "newDescription",
+  "newCulture",
+  "newFood",
+  "newBest",
+  "newNearby"
+ ].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ renderPlaces();
+
+ alert("Destination added successfully!");
+
+});
+
+
+/* ================================
+   REMOVE DESTINATION
+================================ */
+
+function removePlace(id){
+
+ if(!isAdmin) return;
+
+ const place=places.find(p=>Number(p.id)===Number(id));
+
+ if(!place) return;
+
+ if(confirm("Are you sure you want to remove "+place.name+"?")){
+
+  places=places.filter(p=>Number(p.id)!==Number(id));
+
+  delete photoCache[id];
+
+  savePlaces();
+
+  renderPlaces();
+
+ }
+
+}
+
+
+/* ================================
+   SEARCH AND FILTER
+================================ */
+
+document.getElementById("searchInput").addEventListener("input",renderPlaces);
+document.getElementById("regionFilter").addEventListener("change",renderPlaces);
+
+
+/* ================================
+   MODAL CLOSE EVENTS
+================================ */
+
+document.querySelectorAll("[data-close]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  closeModal(button.dataset.close);
+ });
+});
+
+document.querySelectorAll(".modal").forEach(modal=>{
+
+ modal.addEventListener("click",function(e){
+  if(e.target===modal){
+   modal.style.display="none";
+  }
+ });
+
+});
+
+
+/* ================================
+   START WEBSITE
+================================ */
+
+renderPlaces();
+
+</script>
+
+</body>
+</html>
